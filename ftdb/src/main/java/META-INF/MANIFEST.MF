@@ -1,0 +1,30 @@
+Manifest-Version: 1.0
+Class-Path: hibernate-commons-annotations-5.0.1.Final.jar validation-a
+ pi-1.1.0.Final.jar jackson-databind-2.8.10.jar javax.transaction-api-
+ 1.2.jar antlr-2.7.7.jar hibernate-jpa-2.1-api-1.0.0.Final.jar spring-
+ context-4.3.12.RELEASE.jar spring-beans-4.3.12.RELEASE.jar hibernate-
+ entitymanager-5.0.12.Final.jar logback-classic-1.1.11.jar log4j-over-
+ slf4j-1.7.25.jar spring-boot-starter-jdbc-1.5.8.RELEASE.jar spring-ex
+ pression-4.3.12.RELEASE.jar tomcat-jdbc-8.5.23.jar dom4j-1.6.1.jar ja
+ ckson-core-2.8.10.jar classmate-1.3.4.jar jackson-annotations-2.8.0.j
+ ar spring-boot-autoconfigure-1.5.8.RELEASE.jar tomcat-embed-core-8.5.
+ 23.jar tomcat-embed-websocket-8.5.23.jar jandex-2.0.0.Final.jar sprin
+ g-aop-4.3.12.RELEASE.jar aspectjweaver-1.8.11.jar spring-boot-starter
+ -tomcat-1.5.8.RELEASE.jar mybatis-spring-boot-starter-1.3.0.jar sprin
+ g-boot-starter-data-jpa-1.5.8.RELEASE.jar spring-data-jpa-1.11.8.RELE
+ ASE.jar tomcat-juli-8.5.23.jar spring-jdbc-4.3.12.RELEASE.jar spring-
+ boot-starter-web-1.5.8.RELEASE.jar spring-data-commons-1.13.8.RELEASE
+ .jar jboss-logging-3.3.1.Final.jar spring-boot-starter-1.5.8.RELEASE.
+ jar mysql-connector-java-5.1.44.jar spring-tx-4.3.12.RELEASE.jar logb
+ ack-core-1.1.11.jar c3p0-0.9.1.2.jar spring-boot-starter-aop-1.5.8.RE
+ LEASE.jar tomcat-annotations-api-8.5.23.jar spring-boot-1.5.8.RELEASE
+ .jar jcl-over-slf4j-1.7.25.jar spring-orm-4.3.12.RELEASE.jar spring-w
+ ebmvc-4.3.12.RELEASE.jar spring-aspects-4.3.12.RELEASE.jar spring-boo
+ t-starter-logging-1.5.8.RELEASE.jar javassist-3.21.0-GA.jar jul-to-sl
+ f4j-1.7.25.jar spring-web-4.3.12.RELEASE.jar slf4j-api-1.7.25.jar tom
+ cat-embed-el-8.5.23.jar snakeyaml-1.17.jar hibernate-core-5.0.12.Fina
+ l.jar mybatis-spring-boot-autoconfigure-1.3.0.jar mybatis-3.4.4.jar h
+ ibernate-validator-5.3.5.Final.jar spring-core-4.3.12.RELEASE.jar myb
+ atis-spring-1.3.1.jar
+Main-Class: 
+

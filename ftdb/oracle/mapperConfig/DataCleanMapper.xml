@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.beiyin.mapper.DataCleanMapper">
+	<!-- 清理ACID检测记录表 -->
+    <delete id="cleanChkuplog">
+    	truncate table chkuplog
+    </delete>
+    <!-- 清理交易流水tranlist表 -->
+    <delete id="cleanTranlist">
+        truncate table tranlist
+    </delete>
+    <!-- 还原网点号为1 -->
+    <update id="updateBranch" parameterType="java.lang.String">
+    	UPDATE branch SET branch_seq = 1
+    </update>    
+     <!-- 还原科目余额为0 -->
+    <update id="updateSjno" parameterType="java.lang.String">
+    	UPDATE sjno SET sjno_bale = 0.0
+    </update>
+    <!-- 还原客户余额为0 -->
+     <update id="updateCustomer" parameterType="java.lang.String">
+    	UPDATE customer SET customer_bale = 0.0
+    </update>
+    <!-- 还原正常账户余额为初始值 -->
+    <update id="updateAccount" parameterType="java.lang.String">
+    	UPDATE account SET account_bale = 88888888.88 WHERE account_stat = 0
+    </update>
+     <!-- 还原异常账户余额为初始值 -->
+    <update id="updateAccountERROR" parameterType="java.lang.String">
+    	UPDATE account SET account_bale = 0 WHERE account_stat = 1
+    </update>
+    <!-- 汇总科目余额 -->
+    <update id="updateSjnoBale" parameterType="java.lang.String">
+		UPDATE sjno s SET sjno_bale =(
+			SELECT bale FROM (
+				SELECT SUM (ACCOUNT_BALE) bale, ACCOUNT_SJNOID,
+				ACCOUNT_BRANCHID FROM ACCOUNT
+				GROUP BY ACCOUNT_SJNOID, ACCOUNT_BRANCHID
+			) t WHERE s.SJNO_ID = t.ACCOUNT_SJNOID 
+			AND s.SJNO_BRANCHID = t.ACCOUNT_BRANCHID
+		)
+	</update>
+    <!-- 汇总客户余额 -->
+    <update id="updateCustomerBale" parameterType="java.lang.String">
+		UPDATE customer c SET customer_bale = (
+			SELECT bale FROM (
+				SELECT SUM (ACCOUNT_BALE) bale, ACCOUNT_CUSTID
+				FROM ACCOUNT  GROUP BY ACCOUNT_CUSTID
+			) t
+			WHERE c.CUSTOMER_ID = t.ACCOUNT_CUSTID
+		)	
+    </update>
+</mapper>
