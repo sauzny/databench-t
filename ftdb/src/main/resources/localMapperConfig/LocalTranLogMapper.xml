@@ -2,9 +2,9 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="com.beiyin.localMapper.LocalTranLogMapper">
+<mapper namespace="com.localMapper.LocalTranLogMapper">
     <!-- 记录本地应用库交易日志 -->
-    <insert id="insertTranlog" parameterType="com.beiyin.pojo.Tranlog">
+    <insert id="insertTranlog" parameterType="com.pojo.Tranlog">
         insert into tranlog (tranlog_date,tranlog_branchid,tranlog_branchseq,tranlog_trancfgid,
         tranlog_strtime,tranlog_endtime,tranlog_tmcost,tranlog_success,tranlog_note,tranlog_fld1)
         values (#{tranlog_date},#{tranlog_branchid},#{tranlog_branchseq},#{tranlog_trancfgid},
@@ -19,7 +19,7 @@
 	    delete from tranlog where tranlog_strtime &lt; #{tranlog_strtime} limit #{num_count}
     </insert>
     <!-- 按条件统计交易日志表tranlog数量 -->
-    <select id="countTranlog" parameterType="com.beiyin.pojo.Tranlog" resultType="java.lang.Long">
+    <select id="countTranlog" parameterType="com.pojo.Tranlog" resultType="java.lang.Long">
 	    select count(tranlog_branchid) from tranlog where 1=1
         <if test="tranlog_strtime != null">
            and tranlog_strtime &lt; #{tranlog_strtime}
@@ -32,7 +32,7 @@
         </if>
     </select>
     <!-- 通过tranlog表统计不同业务的耗时情况 -->
-    <select id="tranlogCostTimeCount" resultType="com.beiyin.pojo.TranlogCount" parameterType="java.lang.String">
+    <select id="tranlogCostTimeCount" resultType="com.pojo.TranlogCount" parameterType="java.lang.String">
     	SELECT
 			tranlog_trancfgid as trancfg_type,
 			sum(tranlog_tmcost) as total_cost,
@@ -50,11 +50,11 @@
     	select tranlog_tmcost from tranlog where tranlog_trancfgid = #{tranlog_trancfgid} and tranlog_fld1 = #{process_id} order by tranlog_strtime asc;
     </select>
     <!-- 页面折线图统计 -->
-    <select id="findTmcostCountByTrancfgid" resultType="com.beiyin.pojo.TranLogStatsDTO" parameterType="java.lang.String">
+    <select id="findTmcostCountByTrancfgid" resultType="com.pojo.TranLogStatsDTO" parameterType="java.lang.String">
     	select tranlog_tmcost tmcost, count(1) countNum from tranlog where tranlog_trancfgid = #{tranlog_trancfgid} and tranlog_fld1 = #{process_id} group by tranlog_tmcost order by tranlog_tmcost asc;
     </select>
     <!-- 页面折线图统计 -->
-    <select id="findMinAndMaxTimeByTrancfgid" resultType="com.beiyin.pojo.TranlogTimeGapDTO" parameterType="java.lang.String">
+    <select id="findMinAndMaxTimeByTrancfgid" resultType="com.pojo.TranlogTimeGapDTO" parameterType="java.lang.String">
         SELECT MIN(tranlog_strtime) minTime, MAX(tranlog_strtime) maxTime from tranlog where tranlog_trancfgid = #{tranlog_trancfgid};
     </select>
     <!-- 页面折线图统计 -->
@@ -62,7 +62,7 @@
     	select tranlog_tmcost from tranlog where tranlog_trancfgid = #{tranlog_trancfgid} and SUBSTRING(UNIX_TIMESTAMP(tranlog_strtime),1) = #{unixStartTime} LIMIT 1;
     </select>
     <!-- 页面折线图统计 -->
-    <select id="findTmcostWithFilterByTrancfgid" resultType="com.beiyin.pojo.TranlogWithOrderDTO">
+    <select id="findTmcostWithFilterByTrancfgid" resultType="com.pojo.TranlogWithOrderDTO">
     	select tranlog_strtime unixStrTime, tranlog_tmcost tmcost from tranlog where tranlog_trancfgid = #{tranlog_trancfgid} and tranlog_fld1 = #{process_id} and SUBSTRING(tranlog_strtime,#{index}) = #{unixStartTime} order by tranlog_strtime asc;
     </select>
 </mapper>

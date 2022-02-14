@@ -2,16 +2,16 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="com.beiyin.localMapper.ClustercfgMapper">
+<mapper namespace="com.localMapper.ClustercfgMapper">
 	<sql id="Base_Column_List">
 	    cluster_id,cluster_type,cluster_url,cluster_stat,cluster_finish
     </sql>
     <!-- 获取集群配置信息 -->
-    <select id="getClustercfg" resultType="com.beiyin.pojo.Clustercfg" >
+    <select id="getClustercfg" resultType="com.pojo.Clustercfg" >
 		select * from clustercfg
     </select>
      <!-- 添加集群配置 -->
-    <insert id="addClustercfg" parameterType="com.beiyin.pojo.Clustercfg" >
+    <insert id="addClustercfg" parameterType="com.pojo.Clustercfg" >
 		insert into clustercfg (
 		<include refid="Base_Column_List" />
 		)
@@ -22,7 +22,7 @@
 		delete from clustercfg where cluster_id = #{cluster_id}
     </delete>
     <!-- 修改集群配置信息 -->
-    <update id="updateClustercfg" parameterType="com.beiyin.pojo.Clustercfg">
+    <update id="updateClustercfg" parameterType="com.pojo.Clustercfg">
         update clustercfg
  		<trim prefix="set" suffixOverrides=",">
             <if test="cluster_stat != null and cluster_stat !='' ">cluster_stat=#{cluster_stat},</if>

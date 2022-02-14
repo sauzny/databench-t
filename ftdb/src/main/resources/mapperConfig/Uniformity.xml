@@ -2,7 +2,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="com.beiyin.mapper.UniformityMapper">
+<mapper namespace="com.mapper.UniformityMapper">
 
 	<!-- 查询账户表的总资金 -->
    	<select id="sumAccount" resultType="java.math.BigDecimal">
@@ -20,12 +20,12 @@
     </select>
     
     <!-- 统计交易流水表tranlist借贷双方总金额是否一致 -->
-    <select id="sumTranlistCount" resultType="com.beiyin.pojo.TranlistCount">
+    <select id="sumTranlistCount" resultType="com.pojo.TranlistCount">
     	    select tranlist_dcdir,sum(tranlist_bale) as tranlist_total from tranlist group by tranlist_dcdir;
     </select>
     
     <!-- 按条件统计交易日志表tranlog数量 -->
-    <select id="tranlogCount" resultType="java.lang.Integer" parameterType="com.beiyin.pojo.Tranlog">
+    <select id="tranlogCount" resultType="java.lang.Integer" parameterType="com.pojo.Tranlog">
     	select count(tranlog_trancfgid) from tranlog where 1=1
         <if test="tranlog_trancfgid != null and tranlog_trancfgid !=''">
             and tranlog_trancfgid = #{tranlog_trancfgid}
@@ -41,7 +41,7 @@
         </if>
     </select>
     <!-- 按条件统计交易流水表tranlist数量 -->
-    <select id="tranlistCount" resultType="java.lang.Integer" parameterType="com.beiyin.pojo.Tranlist">
+    <select id="tranlistCount" resultType="java.lang.Integer" parameterType="com.pojo.Tranlist">
     	select count(1) from tranlist where 1=1
     	<if test="tranlist_fld1 != null and tranlist_fld1 !=''">
             and tranlist_fld1 = #{tranlist_fld1}
@@ -51,7 +51,7 @@
         </if>
     </select>
      <!-- 通过tranlog表统计不同业务的耗时情况 -->
-    <select id="tranlogCostTimeCount" resultType="com.beiyin.pojo.TranlogCount" parameterType="java.lang.String">
+    <select id="tranlogCostTimeCount" resultType="com.pojo.TranlogCount" parameterType="java.lang.String">
     	SELECT
 			tranlog_trancfgid as trancfg_type,
 			sum(tranlog_tmcost) as total_cost,
@@ -65,7 +65,7 @@
 			tranlog_trancfgid
     </select>
     <!-- 通过chkuplog表统计ACID测试成功情况 -->
-    <select id="chkuplogCount" resultType="com.beiyin.pojo.ChkuplogCount">
+    <select id="chkuplogCount" resultType="com.pojo.ChkuplogCount">
 	    SELECT
 			chkuplog_type,
 			chkuplog_success,

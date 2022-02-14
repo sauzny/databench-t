@@ -3,9 +3,9 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
 <!--suppress ALL -->
-<mapper namespace="com.beiyin.mapper.InitialData">
+<mapper namespace="com.mapper.InitialData">
 	<!-- 批量入库网点信息 -->
-    <insert id="insertBranch" parameterType="com.beiyin.pojo.Branch">
+    <insert id="insertBranch" parameterType="com.pojo.Branch">
         insert into branch (branch_id,branch_seq,branch_dacno,branch_add,branch_tel,
        	branch_fld1,branch_fld2,branch_fld3,branch_fld4)
         values
@@ -16,7 +16,7 @@
     </insert>
 
 	<!-- 批量入库科目信息 -->
-    <insert id="insertSjno" parameterType="com.beiyin.pojo.Sjno">
+    <insert id="insertSjno" parameterType="com.pojo.Sjno">
         insert into sjno (sjno_id,sjno_branchid,sjno_name,sjno_fld1,sjno_fld2,sjno_fld3,sjno_fld4)
        values
         <foreach collection="sjs" item="s" separator=",">
@@ -25,7 +25,7 @@
     </insert>
 
 	<!-- 批量入库客户信息 -->
-    <insert id="insertCustomer" parameterType="com.beiyin.pojo.Customer">
+    <insert id="insertCustomer" parameterType="com.pojo.Customer">
         insert into customer (customer_id,customer_idtype,customer_idno,customer_name,customer_add,
         customer_birthday,customer_tel,customer_cdate,customer_cbrhid,
         customer_bale,customer_mdate,customer_mtime,customer_fld1,customer_fld2,customer_fld3,customer_fld4)
@@ -39,7 +39,7 @@
     </insert>
     
     <!-- 批量入库账户信息 -->
-    <insert id="insertAccount" parameterType="com.beiyin.pojo.Account">
+    <insert id="insertAccount" parameterType="com.pojo.Account">
         insert into account (account_id,account_sjnoid,account_stat,account_custid,account_bale,
         account_pswd,account_name,account_amrz,account_inmod,
         account_itrz,account_branchid,account_mdate,account_mtime,account_fld1,account_fld2,account_fld3,account_fld4)
@@ -53,7 +53,7 @@
     </insert>
     
    	<!-- 批量入库工资信息 -->
-    <insert id="insertSalaryList" parameterType="com.beiyin.pojo.Salarylist">
+    <insert id="insertSalaryList" parameterType="com.pojo.Salarylist">
         insert into salarylist(salarylist_branchid,salarylist_accountid,salarylist_bale,
         salarylist_fld1,salarylist_fld2,salarylist_fld3,salarylist_fld4)
         values

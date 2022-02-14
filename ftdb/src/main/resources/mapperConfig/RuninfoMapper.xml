@@ -2,15 +2,15 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="com.beiyin.mapper.RuninfoMapper">
+<mapper namespace="com.mapper.RuninfoMapper">
     <!-- 插入业务运行结果表 -->
-    <insert id="insertRuninfo" parameterType="com.beiyin.pojo.Runinfo">
+    <insert id="insertRuninfo" parameterType="com.pojo.Runinfo">
         insert into runinfo (runinfo_id,process_id,datacfg_id,runinfo_strtm,
         runinfo_endtm,runinfo_costtime,runinfo_cfg)
         values (#{runinfo_id},#{process_id},#{datacfg_id},#{runinfo_strtm}
         ,#{runinfo_endtm},#{runinfo_costtime},#{runinfo_cfg})
     </insert>
-    <select id="getRuninfoConfig" parameterType="java.lang.String" resultType="com.beiyin.pojo.Runinfo">
+    <select id="getRuninfoConfig" parameterType="java.lang.String" resultType="com.pojo.Runinfo">
 		select * from runinfo where process_id = #{process_id} limit 1
     </select>
 </mapper>
