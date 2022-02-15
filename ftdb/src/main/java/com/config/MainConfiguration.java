@@ -19,7 +19,7 @@ import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import com.mchange.v2.c3p0.ComboPooledDataSource;
 
 @Configuration
-@MapperScan(basePackages = {"com.beiyin.mapper"}, sqlSessionTemplateRef = "fsqlSessionTemplate")
+@MapperScan(basePackages = {"com.mapper"}, sqlSessionTemplateRef = "fsqlSessionTemplate")
 public class MainConfiguration {
 
 	@Value("${main.datasource.driverClassName}")

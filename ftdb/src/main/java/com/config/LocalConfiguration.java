@@ -18,7 +18,7 @@ import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import com.mchange.v2.c3p0.ComboPooledDataSource;
 
 @Configuration
-@MapperScan(basePackages = {"com.beiyin.localMapper"}, sqlSessionTemplateRef = "ssqlSessionTemplate")
+@MapperScan(basePackages = {"com.localMapper"}, sqlSessionTemplateRef = "ssqlSessionTemplate")
 public class LocalConfiguration {
 
 	@Value("${local.datasource.driverClassName}")
