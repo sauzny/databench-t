@@ -77,52 +77,6 @@
       	<artifactId>ojdbc6</artifactId>
       	<version>11.1.0.6.0</version>
     </dependency>
-     <dependency>
-      	<groupId>com.xugu</groupId>
-      	<artifactId>cloudjdbc</artifactId>
-      	<version>11.0.7</version>
-    </dependency>
-    <dependency>
-    <groupId>com.ibm.informix</groupId>
-    <artifactId>jdbc</artifactId>
-    <version>4.50.2</version>
-</dependency>
-<dependency>
-    <groupId>org.mongodb</groupId>
-    <artifactId>bson</artifactId>
-    <version>3.11.2</version>
-</dependency>
-
-    <dependency>
-      	<groupId>com.dbcp</groupId>
-      		<artifactId>dbcp-jdbc</artifactId>
-      	<version>1.8</version>
-    </dependency>
-	<dependency>
-	    <groupId>org.postgresql</groupId>
-	    <artifactId>postgresql</artifactId>
-	</dependency>
-    <dependency>
-	    <groupId>com.dmdb</groupId>
-	    <artifactId>DmJdbcDriver</artifactId>
-	    <version>18</version>
-	</dependency>
-	    <dependency>
-	    <groupId>com.dragonbase</groupId>
-	    <artifactId>dragonbase2000</artifactId>
-	    <version>42.2.8</version>
-	</dependency>
-	
-	<dependency>
-	    <groupId>com.inspur11</groupId>
-	    <artifactId>inspur11-jdbc</artifactId>
-	    <version>1.0</version>
-	</dependency>
-	<dependency>
-	    <groupId>com.oscar</groupId>
-	    <artifactId>oscarJDBC</artifactId>
-	    <version>1.0</version>
-	</dependency>
     </dependencies>
     <build>
         <plugins>
