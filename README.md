@@ -27,7 +27,7 @@
 2. 目录介绍
 1）sql (包含本地应用库myql脚本,业务测试库mysql脚本,业务测试库oracle脚本)；
 2）说明文档 (包含数据库说明文档，mapper说明文档，部署文档)；
-3）mysql\soft (包含运行软件ftdb.jar、application.properties、mapperConfig、localMapperConfig)；
+3）soft (包含运行软件ftdb.jar、application.properties、mapperConfig、localMapperConfig)；
 4）oracle业务库替换\mapperConfig (包含业务测试库oralce所要替换的mapper文件)；
 5）oracle业务库替换\sql (包含业务测试库oralce所需要的sql脚本)。
 
