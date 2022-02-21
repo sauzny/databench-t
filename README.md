@@ -43,9 +43,9 @@
 
 1. 数据库脚本执行
 1）执行业务测试数据库脚本：
-source /home/sql/businesstest_database.sql;
+source sql/businesstest_database.sql;
 2）执行本地应用数据库脚本：
-source /home/sql/local_database.sql;
+source sql/local_database.sql;
 
 2. 应用配置文件修改
 1) 数据库连接修改，配置文件名称：application.properties
