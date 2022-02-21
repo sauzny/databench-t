@@ -36,6 +36,7 @@
 2）本软件分为2个库，业务测试库和本地应用库：
 3）本地应用库为系统运行基本数据库为mysql类型；
 4）业务测试库目前提供2种数据库类型：mysql和oracle，oracle需要替换的文件在"oracle业务库替换"目录中，只需要执行oracle的建库脚本，修改application.properties数据库连接，替换mapperConfig目录即可。
+5）使用JAVA开发工具(IDEA/Eclipse)导入源码，使用开发工具中maven进行打包，即可生成ftdb.jar。
 
 
 #### 使用说明
