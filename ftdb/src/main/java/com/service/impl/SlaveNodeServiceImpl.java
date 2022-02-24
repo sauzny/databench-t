@@ -164,7 +164,7 @@ public class SlaveNodeServiceImpl implements SlaveNodeService,Runnable {
             	executor.submit(queryAccountServiceImpl);
         	}
 		}		
-		//存款线程启动
+		//取款线程启动
 		for (int i = 0; i < threadConfigure.get("depositProcNum"); i++) {
 			if(threadConfigure.get("depositRunNum")>0) {
 				WithdrawMoneyServiceImpl depositMoneyService = SpringContextUtils.getBean(WithdrawMoneyServiceImpl.class);
@@ -176,7 +176,7 @@ public class SlaveNodeServiceImpl implements SlaveNodeService,Runnable {
 	        	executor.submit(depositMoneyService);
 			}
 		}
-		//取款线程启动
+		//存款线程启动
 		for (int i = 0; i < threadConfigure.get("withdrawProcNum"); i++) {
 			if(threadConfigure.get("withdrawRunNum")>0) {
 				DepositMoneyServiceImpl withdrawMoneyService = SpringContextUtils.getBean(DepositMoneyServiceImpl.class);
