@@ -81,7 +81,7 @@ public class WithdrawMoneyServiceImpl implements WithdrawMoneyService,Callable<L
         	Date nowDate = new Date();
         	long nowMillis = nowDate.getTime();
     		Time nowTime = new Time(nowMillis);
-    		BigDecimal money = AmountUtil.getRandomMoney(0,AccountConstant.ACCOUNT_DEFAULT_MONERY);//模拟存款金额为
+    		BigDecimal money = AmountUtil.getRandomMoney(0,AccountConstant.ACCOUNT_DEFAULT_MONERY);//模拟取款金额为
             String accountFrom = "60"+String.valueOf((new Random().nextInt(datacfg_accnum)+1)+InitiUtil.getAccnum(datacfg_accnum));//借方
     		Account from = null;
     		try {
@@ -259,10 +259,6 @@ public class WithdrawMoneyServiceImpl implements WithdrawMoneyService,Callable<L
                 		fromSeq, nowTime,from.getAccount_id(), money,
                 		AccountConstant.TRANLIST_D, from.getAccount_id(),trancfgType,process_id,money.negate());//写借方tranlist
                 transfer.insertTranlist(fromTranList);
-                Tranlist toTranList = new Tranlist(nowDate,from.getAccount_branchid(),
-                		fromSeq,nowTime,from.getAccount_id(),money,
-                		AccountConstant.TRANLIST_C,from.getAccount_id(),trancfgType,process_id,new BigDecimal(0));//写贷方tranlist
-                transfer.insertTranlist(toTranList);
         		logger.info("WithdrawMoneyServiceImpl accessMoney insert to tranlist account {} success ", accountFrom);
             	tranLog = new Tranlog(nowDate,from.getAccount_branchid(),fromSeq,trancfgType
             			,nowDate.getTime(),System.currentTimeMillis(),(int)(System.currentTimeMillis()-nowMillis),AccountConstant.ACCOUNT_TRAN_SUCCESS,"",process_id);

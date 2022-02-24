@@ -247,15 +247,11 @@ public class DepositMoneyServiceImpl implements DepositMoneyService,Callable<Lon
        		customerTo.setCustomer_id(to.getAccount_custid());
        		customerTo.setCustomer_bale(money);
     		transfer.updateCustomerTo(customerTo);
-    		Tranlist fromTranList = new Tranlist(nowDate,to.getAccount_branchid(), 
+    		//插入tranlist记录
+    		Tranlist fromTranList = new Tranlist(nowDate,to.getAccount_branchid(),
             		fromSeq, nowTime,to.getAccount_id(), money,
             		AccountConstant.TRANLIST_D, to.getAccount_id(),trancfgType,process_id,money);//写借方tranlist
             transfer.insertTranlist(fromTranList);
-    		//插入tranlist记录
-            Tranlist toTranList = new Tranlist(nowDate,to.getAccount_branchid(),
-            		fromSeq,nowTime,to.getAccount_id(),money,
-            		AccountConstant.TRANLIST_C,to.getAccount_id(),trancfgType,process_id,new BigDecimal(0));//写贷方tranlist
-            transfer.insertTranlist(toTranList);
     		logger.info("DepositMoneyServiceImpl withdrawMoney insert to tranlist account {} success ", accountTo);
         	tranLog = new Tranlog(nowDate,to.getAccount_branchid(),fromSeq,trancfgType
         			,nowDate.getTime(),System.currentTimeMillis(),(int)(System.currentTimeMillis()-nowMillis),AccountConstant.ACCOUNT_TRAN_SUCCESS,"",process_id);
