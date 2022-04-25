@@ -57,7 +57,7 @@ public class AtomicityServiceImpl extends Thread implements AtomicityService{
     
     private boolean isStop = false;
     
-    private int datacfg_accnum;
+    private Long datacfg_accnum;
     
     @Override
 	public void run() {
@@ -255,13 +255,13 @@ public class AtomicityServiceImpl extends Thread implements AtomicityService{
 
 
 
-	public int getDatacfg_accnum() {
+	public Long getDatacfg_accnum() {
 		return datacfg_accnum;
 	}
 
 
 
-	public void setDatacfg_accnum(int datacfg_accnum) {
+	public void setDatacfg_accnum(Long datacfg_accnum) {
 		this.datacfg_accnum = datacfg_accnum;
 	}
 

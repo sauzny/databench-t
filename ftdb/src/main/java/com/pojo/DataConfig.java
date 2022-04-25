@@ -21,7 +21,7 @@ public class DataConfig {
     private String datacfg_id; //配置编号
     private Integer datacfg_brhnum; //网点数
     private Integer datacfg_sjnonum; //网点下科目数
-    private Integer datacfg_accnum ; //科目下账号数
+    private Long datacfg_accnum ; //科目下账号数
     private Integer datacfg_cusnum ; //客户数
 
     public String getDatacfg_id() {
@@ -48,11 +48,11 @@ public class DataConfig {
         this.datacfg_sjnonum = datacfg_sjnonum;
     }
 
-    public Integer getDatacfg_accnum() {
+    public Long getDatacfg_accnum() {
         return datacfg_accnum;
     }
 
-    public void setDatacfg_accnum(Integer datacfg_accnum) {
+    public void setDatacfg_accnum(Long datacfg_accnum) {
         this.datacfg_accnum = datacfg_accnum;
     }
 

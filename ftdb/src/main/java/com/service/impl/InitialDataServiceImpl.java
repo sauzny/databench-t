@@ -84,7 +84,7 @@ public class InitialDataServiceImpl implements InitialDataService,Runnable {
     private String process_id;
     static Integer datacfg_sjnonum;
     static Integer datacfg_brhnum;
-    static Integer datacfg_accnum;
+    static Long datacfg_accnum;
     static Integer datacfg_cusnum;
     static Integer pageSize;
     
@@ -371,7 +371,7 @@ public class InitialDataServiceImpl implements InitialDataService,Runnable {
         	 }
              Salarylist sal = new Salarylist();
              sal.setSalarylist_branchid(branchId);
-             sal.setSalarylist_accountid("60"+String.valueOf(InitiUtil.getAccnum(datacfg_accnum)+(new Random().nextInt(datacfg_accnum)+1)));
+             sal.setSalarylist_accountid("60"+String.valueOf(InitiUtil.getAccnum(datacfg_accnum)+(new Random().nextLong()+1)));
              sal.setSalarylist_bale(BigDecimal.valueOf(1000.00));
              sal.setSalarylist_fld1(InitiUtil.getRandomString(150));
              sal.setSalarylist_fld2(InitiUtil.getRandomString(150));
@@ -457,7 +457,7 @@ public class InitialDataServiceImpl implements InitialDataService,Runnable {
     	try {
     		ForkJoinPool pool = new ForkJoinPool();
 	        //添加个人账户
-    		ForkJoinTask<Integer> task = pool.submit(new ParallelExecuteAddAccountTask(initialData,1,datacfg_accnum));
+    		ForkJoinTask<Long> task = pool.submit(new ParallelExecuteAddAccountTask(initialData,new Long(1),datacfg_accnum));
     		task.get();
 	        pool.shutdown();
 	        //阻塞当前线程直到 ForkJoinPool 中所有的任务都执行结束
@@ -650,29 +650,29 @@ public class InitialDataServiceImpl implements InitialDataService,Runnable {
 
 
 
-	static class ParallelExecuteAddAccountTask extends RecursiveTask<Integer> {
+	static class ParallelExecuteAddAccountTask extends RecursiveTask<Long> {
 		private static final long serialVersionUID = 1L;
         private static Random r = new  Random();
         private static Random r2 = new  Random();
         private final Logger logger = LoggerFactory.getLogger(InitialDataServiceImpl.class); 
         private InitialData initialData;
-        private Integer startValue;
-        private Integer endValue;
+        private Long startValue;
+        private Long endValue;
         
-        public ParallelExecuteAddAccountTask(InitialData initialData, Integer startValue , Integer endValue) {
+        public ParallelExecuteAddAccountTask(InitialData initialData, Long startValue , Long endValue) {
             this.initialData = initialData;
             this.startValue = startValue;
             this.endValue = endValue;
         }
 
         @Override
-        protected Integer compute() {
+        protected Long compute() {
 
             if(endValue - startValue < pageSize) {
             	logger.info(" InitialDataServiceImpl ParallelExecuteAddAccountTask compute startValue {} endValue {} ",startValue,endValue);
                 try {
                 	ArrayList<Account> accounts = new ArrayList<>();
-                    for (int i = startValue; i <= endValue; i++) {
+                    for (Long i = startValue; i <= endValue; i++) {
                         Account ac = new Account();
                         ac.setAccount_id("60"+String.valueOf(InitiUtil.getAccnum(datacfg_accnum)+i));
                         ac.setAccount_sjnoid(String.format("%05d",(r.nextInt(datacfg_sjnonum )+1)));

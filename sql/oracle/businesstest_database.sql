@@ -1,4 +1,4 @@
--- 建立网点表-- 
+-- 建立网点表--
 create table branch(
 branch_id varchar2(10) not null primary key,
 branch_seq number,
