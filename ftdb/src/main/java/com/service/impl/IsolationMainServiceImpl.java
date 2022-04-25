@@ -47,7 +47,7 @@ public class IsolationMainServiceImpl extends Thread implements IsolationMainSer
     
     private boolean isStop = false;
     
-    private int datacfg_accnum;
+    private Long datacfg_accnum;
     
     /**
      * 数据库隔离级别RR或者RC
@@ -116,13 +116,13 @@ public class IsolationMainServiceImpl extends Thread implements IsolationMainSer
 
 
 
-	public Integer getDatacfg_accnum() {
+	public Long getDatacfg_accnum() {
 		return datacfg_accnum;
 	}
 
 
 
-	public void setDatacfg_accnum(Integer datacfg_accnum) {
+	public void setDatacfg_accnum(Long datacfg_accnum) {
 		this.datacfg_accnum = datacfg_accnum;
 	}
 

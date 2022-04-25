@@ -62,14 +62,12 @@ public class QueryAccountServiceImpl implements QueryAccountService,Callable<Lon
     
     private int num;
     
-    private int datacfg_accnum;
+    private Long datacfg_accnum;
     private Trancfg tf;
 
     private String process_id;
 	/**
 	 * 开始准备查询
-	 * @param num
-	 * @param datacfg_accnum
 	 */
 	public Long call() {
     	long countTime = System.currentTimeMillis();
@@ -77,7 +75,7 @@ public class QueryAccountServiceImpl implements QueryAccountService,Callable<Lon
 	    	logger.info("QueryAccountServiceImpl query run num " + i );
         	Date nowDate = new Date();
         	long nowMillis = nowDate.getTime();
-            String accountFrom = "60"+String.valueOf((new Random().nextInt(datacfg_accnum)+1)+InitiUtil.getAccnum(datacfg_accnum));;//借方
+            String accountFrom = "60"+String.valueOf((new Random().nextLong()+1)+InitiUtil.getAccnum(datacfg_accnum));;//借方
     		Account from = null;
     		try {
         		from = transfer.readAccount(accountFrom);
@@ -236,11 +234,11 @@ public class QueryAccountServiceImpl implements QueryAccountService,Callable<Lon
 		this.num = num;
 	}
 
-	public int getDatacfg_accnum() {
+	public Long getDatacfg_accnum() {
 		return datacfg_accnum;
 	}
 
-	public void setDatacfg_accnum(int datacfg_accnum) {
+	public void setDatacfg_accnum(Long datacfg_accnum) {
 		this.datacfg_accnum = datacfg_accnum;
 	}
 

@@ -31,7 +31,7 @@ public class InitiUtil {
         return datacfg_cusnum * 1000l;
     }
     //个人账户
-    public static Long getAccnum(Integer datacfg_accnum){
+    public static Long getAccnum(Long datacfg_accnum){
 
         return datacfg_accnum * 1000l;
     }

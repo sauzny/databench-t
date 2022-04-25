@@ -1,4 +1,4 @@
--- 建立测试库-- 
+-- 建立测试库--
 drop database if exists findpt;
 create database findpt;
 

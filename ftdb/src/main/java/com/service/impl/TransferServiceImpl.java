@@ -64,7 +64,7 @@ public class TransferServiceImpl implements TransferService,Callable<Long> {
     private PropertiesConstant propertiesConstant;
     private int num;
     
-    private int datacfg_accnum;
+    private Long datacfg_accnum;
     private String process_id;
 
     private String trancfgType;
@@ -85,10 +85,10 @@ public class TransferServiceImpl implements TransferService,Callable<Long> {
         	long nowMillis = nowDate.getTime();
     		Time nowTime = new Time(nowMillis);
     		BigDecimal money = AmountUtil.getRandomMoney(0,AccountConstant.ACCOUNT_DEFAULT_MONERY);//转账金额
-            String accountFrom = "60"+String.valueOf((new Random().nextInt(datacfg_accnum)+1)+InitiUtil.getAccnum(datacfg_accnum));//借方
-            String accountTo = "60"+String.valueOf((new Random().nextInt(datacfg_accnum)+1)+InitiUtil.getAccnum(datacfg_accnum));//贷方
+            String accountFrom = "60"+String.valueOf((new Random().nextLong()+1)+InitiUtil.getAccnum(datacfg_accnum));//借方
+            String accountTo = "60"+String.valueOf((new Random().nextLong()+1)+InitiUtil.getAccnum(datacfg_accnum));//贷方
             while(accountFrom.equals(accountTo)) {//保证借方贷方不相等
-            	accountTo = "60"+String.valueOf((new Random().nextInt(datacfg_accnum)+1)+InitiUtil.getAccnum(datacfg_accnum));
+            	accountTo = "60"+String.valueOf((new Random().nextLong()+1)+InitiUtil.getAccnum(datacfg_accnum));
             }
             if(accountFrom.compareTo(accountTo)>0) {//保证账号小的为借方
             	String temp = accountFrom;
@@ -364,11 +364,11 @@ public class TransferServiceImpl implements TransferService,Callable<Long> {
 		this.num = num;
 	}
 
-	public int getDatacfg_accnum() {
+	public Long getDatacfg_accnum() {
 		return datacfg_accnum;
 	}
 
-	public void setDatacfg_accnum(int datacfg_accnum) {
+	public void setDatacfg_accnum(Long datacfg_accnum) {
 		this.datacfg_accnum = datacfg_accnum;
 	}
 
